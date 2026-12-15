@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Record Sorter: Merge Sort vs Quick Sort</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Design &amp; Analysis of Algorithms · Semester Project</p>
+      <h1>Student Record Sorter</h1>
+      <p class="lede">Load student records, sort them by any field with <strong>Merge Sort</strong> and <strong>Quick Sort</strong>, and compare how much work each algorithm does.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- STEP 1: INPUT -->
+    <section class="card" id="input-section">
+      <div class="card-head">
+        <span class="step">1</span>
+        <h2>Load student records</h2>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="gen" role="tab">Generate</button>
+        <button class="tab" data-tab="add" role="tab">Add a record</button>
+        <button class="tab" data-tab="csv" role="tab">Paste / upload CSV</button>
+        <button class="tab" data-tab="sample" role="tab">Sample (8 students)</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-gen">
+        <div class="grid4">
+          <label>Number of records
+            <input type="number" id="gen-n" value="1000" min="1" max="200000" />
+          </label>
+          <label>Input order
+            <select id="gen-pattern">
+              <option value="random">Random</option>
+              <option value="sorted">Already sorted</option>
+              <option value="reverse">Reverse sorted</option>
+              <option value="nearly">Nearly sorted (5% swapped)</option>
+              <option value="fewUnique">Many duplicate keys</option>
+            </select>
+          </label>
+          <label>Ordered by (for sorted patterns)
+            <select id="gen-key">
+              <option value="id">Roll number</option>
+              <option value="cgpa">CGPA</option>
+              <option value="marks">Marks</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+          <label>Random seed
+            <input type="number" id="gen-seed" value="42" />
+          </label>
+        </div>
+        <button class="btn" id="gen-btn">Generate records</button>
+      </div>
+
+      <div class="tab-panel" id="tab-add">
+        <form id="add-form" class="grid5" novalidate>
+          <label>Roll no. <input name="id" type="number" placeholder="230120" required /></label>
+          <label>Name <input name="name" type="text" placeholder="Sara Ahmed" required /></label>
+          <label>Department
+            <select name="department">
+              <option>CS</option><option>SE</option><option>AI</option><option>DS</option><option>EE</option><option>BBA</option>
+            </select>
+          </label>
+          <label>CGPA <input name="cgpa" type="number" step="0.01" min="0" max="4" placeholder="3.42" required /></label>
+          <label>Marks <input name="marks" type="number" min="0" max="100" placeholder="81" required /></label>
+          <button class="btn" type="submit">Add record</button>
+        </form>
+        <p class="hint">Adds to the records already loaded. Roll numbers must be unique.</p>
+      </div>
+
+      <div class="tab-panel" id="tab-csv">
+        <textarea id="csv-text" rows="6" placeholder="id,name,department,cgpa,marks&#10;230105,Ayesha Khan,CS,3.45,78&#10;230112,Ali Raza,SE,2.90,64"></textarea>
+        <div class="row">
+          <button class="btn" id="csv-btn">Load CSV text</button>
+          <label class="btn ghost file">Upload .csv file<input type="file" id="csv-file" accept=".csv,text/csv" /></label>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-sample">
+        <p>The 8-student dataset used for the dry run in the report. With 16 or fewer records the app also shows every step of both algorithms.</p>
+        <button class="btn" id="sample-btn">Load sample</button>
+      </div>
+
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+      <div class="dataset-bar">
+        <span id="dataset-info">No records loaded</span>
+        <div class="row">
+          <button class="btn ghost small" id="download-input">Download CSV</button>
+          <button class="btn ghost small" id="clear-btn">Clear</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="input-table"></div>
+    </section>
+
+    <!-- STEP 2: CONFIGURE & RUN -->
+    <section class="card" id="run-section">
+      <div class="card-head">
+        <span class="step">2</span>
+        <h2>Choose how to sort</h2>
+      </div>
+      <div class="grid4">
+        <label>Sort by
+          <select id="sort-key">
+            <option value="cgpa">CGPA</option>
+            <option value="marks">Marks</option>
+            <option value="name">Name</option>
+            <option value="id">Roll number</option>
+            <option value="department">Department</option>
+          </select>
+        </label>
+        <label>Order
+          <select id="sort-order">
+            <option value="desc">Descending (high → low)</option>
+            <option value="asc">Ascending (low → high)</option>
+          </select>
+        </label>
+        <label>Algorithm
+          <select id="sort-algo">
+            <option value="both">Both (compare)</option>
+            <option value="merge">Merge Sort only</option>
+            <option value="quick">Quick Sort only</option>
+          </select>
+        </label>
+        <label>Quick Sort pivot
+          <select id="pivot">
+            <option value="median3">Median of three</option>
+            <option value="first">First element (naive)</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn primary" id="run-btn">Sort records</button>
+    </section>
+
+    <!-- STEP 3: RESULTS -->
+    <section class="card hidden" id="result-section">
+      <div class="card-head">
+        <span class="step">3</span>
+        <h2>Results</h2>
+      </div>
+      <p id="verdict" class="verdict"></p>
+      <div class="metrics" id="metrics"></div>
+      <p class="note">Time is the average of repeated runs in this browser (performance.now). Counts come from instrumented code and do not depend on the machine.</p>
+
+      <div class="table-tools">
+        <div class="seg" id="view-seg">
+          <button data-view="merge" class="active">Merge Sort output</button>
+          <button data-view="quick">Quick Sort output</button>
+        </div>
+        <button class="btn ghost small" id="download-sorted">Download sorted CSV</button>
+      </div>
+      <div class="table-wrap" id="sorted-table"></div>
+    </section>
+
+    <!-- DRY RUN TRACE -->
+    <section class="card hidden" id="trace-section">
+      <div class="card-head">
+        <span class="step">↳</span>
+        <h2>Step-by-step trace</h2>
+      </div>
+      <p class="hint">Shown for 16 records or fewer. Each row is the array of sort keys after one merge (Merge Sort) or one partition (Quick Sort). The highlighted cells are the range that step worked on.</p>
+      <div class="trace-cols">
+        <div><h3>Merge Sort</h3><div id="trace-merge" class="trace"></div></div>
+        <div><h3>Quick Sort</h3><div id="trace-quick" class="trace"></div></div>
+      </div>
+    </section>
+
+    <!-- BENCHMARK -->
+    <section class="card" id="bench-section">
+      <div class="card-head">
+        <span class="step">4</span>
+        <h2>Performance comparison</h2>
+      </div>
+      <p class="hint">Runs both algorithms on generated data of growing size and plots the results (descending order). Tip: "Already sorted" + "Roll number" shows the naive pivot's O(n²) worst case; keep sizes at 20,000 or below for that run.</p>
+      <div class="grid4">
+        <label>Input order
+          <select id="bench-pattern">
+            <option value="random">Random</option>
+            <option value="sorted">Already sorted</option>
+            <option value="reverse">Reverse sorted</option>
+            <option value="nearly">Nearly sorted</option>
+            <option value="fewUnique">Many duplicate keys</option>
+          </select>
+        </label>
+        <label>Sizes (comma separated)
+          <input type="text" id="bench-sizes" value="1000, 5000, 10000, 20000, 50000" />
+        </label>
+        <label>Sort key
+          <select id="bench-key">
+            <option value="cgpa">CGPA (many repeated values)</option>
+            <option value="id">Roll number (all unique)</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="bench-naive" checked /> Include naive Quick Sort (first-element pivot)</label>
+      </div>
+      <button class="btn primary" id="bench-btn">Run benchmark</button>
+      <span id="bench-progress" class="progress"></span>
+
+      <div class="charts hidden" id="charts">
+        <figure><figcaption>Running time (ms)</figcaption><div id="chart-time" class="chart"></div></figure>
+        <figure><figcaption>Key comparisons</figcaption><div id="chart-cmp" class="chart"></div></figure>
+      </div>
+      <div class="table-wrap" id="bench-table"></div>
+      <button class="btn ghost small hidden" id="download-bench">Download benchmark CSV</button>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Student Record Sorter · Merge Sort &amp; Quick Sort · runs entirely in your browser</footer>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="js/algorithms.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

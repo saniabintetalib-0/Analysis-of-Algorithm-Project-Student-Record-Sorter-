@@ -1,0 +1,88 @@
+
+STUDENT RECORD SORTER — CORRECTNESS TESTS
+
+T1 Sample of 8, CGPA desc  (n=8, key=cgpa, desc)
+   PASS  Merge             comparisons=       17  depth=   4  stable=yes
+   PASS  Quick (median-3)  comparisons=       46  depth=   3  stable=no
+   PASS  Quick (first)     comparisons=       37  depth=   3  stable=no
+T1b Sample of 8, Name asc  (n=8, key=name, asc)
+   PASS  Merge             comparisons=       13  depth=   4  stable=yes
+   PASS  Quick (median-3)  comparisons=       46  depth=   3  stable=yes
+   PASS  Quick (first)     comparisons=       47  depth=   2  stable=yes
+T1c Sample of 8, Roll no. asc  (n=8, key=id, asc)
+   PASS  Merge             comparisons=       17  depth=   4  stable=yes
+   PASS  Quick (median-3)  comparisons=       42  depth=   4  stable=yes
+   PASS  Quick (first)     comparisons=       38  depth=   3  stable=yes
+T2a Empty list  (n=0, key=cgpa, asc)
+   PASS  Merge             comparisons=        0  depth=   0  stable=yes
+   PASS  Quick (median-3)  comparisons=        0  depth=   0  stable=yes
+   PASS  Quick (first)     comparisons=        0  depth=   0  stable=yes
+T2b Single record  (n=1, key=cgpa, asc)
+   PASS  Merge             comparisons=        0  depth=   1  stable=yes
+   PASS  Quick (median-3)  comparisons=        0  depth=   1  stable=yes
+   PASS  Quick (first)     comparisons=        0  depth=   1  stable=yes
+T2c Two records, reversed  (n=2, key=marks, asc)
+   PASS  Merge             comparisons=        1  depth=   2  stable=yes
+   PASS  Quick (median-3)  comparisons=        4  depth=   2  stable=yes
+   PASS  Quick (first)     comparisons=        4  depth=   2  stable=yes
+T2d 50 records, all same CGPA  (n=50, key=cgpa, desc)
+   PASS  Merge             comparisons=      153  depth=   7  stable=yes
+   PASS  Quick (median-3)  comparisons=      457  depth=   6  stable=no
+   PASS  Quick (first)     comparisons=      364  depth=   6  stable=no
+T2e 1,000 already sorted (marks asc)  (n=1000, key=marks, asc)
+   PASS  Merge             comparisons=     5044  depth=  11  stable=yes
+   PASS  Quick (median-3)  comparisons=    13918  depth=   9  stable=no
+   PASS  Quick (first)     comparisons=   139101  depth=   5  stable=no
+T2f 1,000 reverse sorted (marks asc)  (n=1000, key=marks, asc)
+   PASS  Merge             comparisons=     5850  depth=  11  stable=yes
+   PASS  Quick (median-3)  comparisons=    13919  depth=   9  stable=no
+   PASS  Quick (first)     comparisons=    82118  depth=   6  stable=no
+T3 2,000 records, 6 departments (stability)  (n=2000, key=department, asc)
+   PASS  Merge             comparisons=    18459  depth=  12  stable=yes
+   PASS  Quick (median-3)  comparisons=    31125  depth=  10  stable=no
+   PASS  Quick (first)     comparisons=    26712  depth=  10  stable=no
+T4 10,000 random by id asc  (n=10000, key=id, asc)
+   PASS  Merge             comparisons=   120334  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   188171  depth=  11  stable=yes
+   PASS  Quick (first)     comparisons=   214260  depth=   9  stable=yes
+T4 10,000 random by id desc  (n=10000, key=id, desc)
+   PASS  Merge             comparisons=   120474  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   189139  depth=  11  stable=yes
+   PASS  Quick (first)     comparisons=   215301  depth=   9  stable=yes
+T4 10,000 random by name asc  (n=10000, key=name, asc)
+   PASS  Merge             comparisons=   120397  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   178961  depth=  11  stable=no
+   PASS  Quick (first)     comparisons=   196682  depth=  10  stable=no
+T4 10,000 random by name desc  (n=10000, key=name, desc)
+   PASS  Merge             comparisons=   120548  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   186205  depth=  10  stable=no
+   PASS  Quick (first)     comparisons=   198494  depth=  10  stable=no
+T4 10,000 random by department asc  (n=10000, key=department, asc)
+   PASS  Merge             comparisons=   113635  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   169852  depth=  13  stable=no
+   PASS  Quick (first)     comparisons=   153736  depth=  13  stable=no
+T4 10,000 random by department desc  (n=10000, key=department, desc)
+   PASS  Merge             comparisons=   113833  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   169815  depth=  13  stable=no
+   PASS  Quick (first)     comparisons=   161537  depth=  13  stable=no
+T4 10,000 random by cgpa asc  (n=10000, key=cgpa, asc)
+   PASS  Merge             comparisons=   120450  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   179008  depth=  12  stable=no
+   PASS  Quick (first)     comparisons=   182882  depth=  11  stable=no
+T4 10,000 random by cgpa desc  (n=10000, key=cgpa, desc)
+   PASS  Merge             comparisons=   120263  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   182101  depth=  11  stable=no
+   PASS  Quick (first)     comparisons=   180942  depth=  11  stable=no
+T4 10,000 random by marks asc  (n=10000, key=marks, asc)
+   PASS  Merge             comparisons=   120107  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   175337  depth=  12  stable=no
+   PASS  Quick (first)     comparisons=   183773  depth=  11  stable=no
+T4 10,000 random by marks desc  (n=10000, key=marks, desc)
+   PASS  Merge             comparisons=   120032  depth=  15  stable=yes
+   PASS  Quick (median-3)  comparisons=   176245  depth=  12  stable=no
+   PASS  Quick (first)     comparisons=   170857  depth=  11  stable=no
+T5 Fuzz: 300 random lists (n = 0..300)
+   300/300 lists sorted correctly by all three variants
+
+Total: 960 passed, 0 failed
+

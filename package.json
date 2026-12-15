@@ -1,0 +1,11 @@
+{
+  "name": "student-record-sorter",
+  "version": "1.0.0",
+  "description": "Student record sorting and performance comparison using Merge Sort and Quick Sort",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "bench": "node tests/benchmark.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}
